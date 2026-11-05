@@ -1,5 +1,6 @@
 package com.bibliotheque.api.service;
 import com.bibliotheque.api.dto.eleve.EleveDTO;
+import com.bibliotheque.api.exception.ClassEnumNotDefinedException;
 import com.bibliotheque.api.exception.CustomExceptions;
 import com.bibliotheque.api.exception.DuplicateResourceException;
 import com.bibliotheque.api.model.ClasseEleve;
@@ -25,7 +26,7 @@ public class EleveService {
         }
 
         if(!isEnumValid(String.valueOf(classe))){
-            throw new CustomExceptions("Classe non définit ");
+            throw new ClassEnumNotDefinedException("Classe non définit");
         }
 
         if(dateNaissance.isAfter(LocalDate.now())){
@@ -65,22 +66,16 @@ public class EleveService {
 
     public Page<Eleve> getListEleve(String ecole, ClasseEleve classe, Pageable pageable) {
         if (classe == null && ecole == null) {
-            System.out.println("les 2 nullllll");
             return repository.findAll(pageable);
         }
 
         else if(ecole == null) {
-            System.out.println("ecole nullllllllllll");
-            System.out.println(classe);
             return repository.findByClasse(classe,pageable);
         }
         else if(classe == null) {
-            System.out.println("classe nullllllllllll");
-            System.out.println(ecole);
             return repository.findByEcole(ecole, pageable);
         }
 
-        System.out.println("perfecto");
 
         return repository.findByClasseAndEcole(classe, ecole,  pageable);
 

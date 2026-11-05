@@ -32,7 +32,6 @@ public class JwtFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
 
-        System.out.println("JWT FILTER EXECUTED");
 
         String authHeader = request.getHeader("Authorization");
 
@@ -43,15 +42,12 @@ public class JwtFilter extends OncePerRequestFilter {
 
         try {
             String token = authHeader.substring(7);
-            System.out.println("token: " + token);
+
             String username = jwtService.extractUsername(token);
-            System.out.println("username: " + username);
+
 
             UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-            System.out.println("userDetails: " + userDetails);
 
-
-            System.out.println("Authentication actuelle : " + SecurityContextHolder.getContext().getAuthentication());
 
             if (!jwtService.validateToken(token, userDetails)) {
                 response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
@@ -73,18 +69,15 @@ public class JwtFilter extends OncePerRequestFilter {
                 context.setAuthentication(authentication);
                 SecurityContextHolder.setContext(context);
 
-                System.out.println(userDetails.getUsername());
-                System.out.println(userDetails.getAuthorities());
             }
 
         } catch (JwtException | IllegalArgumentException | UsernameNotFoundException e) {
-            System.out.println(e.getMessage());
+
             SecurityContextHolder.clearContext();
             response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             return;
         }
 
         filterChain.doFilter(request, response);
-        System.out.println("yup");
     }
 }

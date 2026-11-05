@@ -94,6 +94,19 @@ public class GlobalExceptionHandler {
         );
             return ResponseEntity.status(HttpStatus.CONFLICT).body(errorDTO);
         }
+
+
+    @ExceptionHandler(ClassEnumNotDefinedException.class)
+    public ResponseEntity<ErrorResponseDto> handleClassEnumNotDefinedException(ClassEnumNotDefinedException ex) {
+
+        ErrorResponseDto errorDTO = new ErrorResponseDto(
+                ex.getMessage(),
+                "Classe non définie",
+                400
+
+        );
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorDTO);
+    }
 }
 
 

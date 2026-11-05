@@ -31,8 +31,6 @@ public class JwtService {
 
     public String generateToken(String identifiant){
 
-        System.out.println(identifiant);
-
         Date curentTime = new Date();
 
         return Jwts.builder()

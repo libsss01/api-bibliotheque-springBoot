@@ -27,21 +27,20 @@ public class DevAdminInitializer {
     public CommandLineRunner initAdmin() {
         return args -> {
 
-            if (userRepository.existsByIdentifiant("ADMIN_002")) {
+            if (userRepository.existsByIdentifiant("ADMIN_001")) {
                 return;
             }
 
 
             User admin = new User();
 
-            admin.setIdentifiant("ADMIN_002");
+            admin.setIdentifiant("ADMIN_001");
             admin.setUsername("admin");
             admin.setPassword(encoder.encode(dev_password));
             admin.setRole(Role.ADMIN);
 
             userRepository.save(admin);
 
-            System.out.println("ADMIN de test créé !");
         };
     }
 }
