@@ -39,16 +39,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatusCode.valueOf(e.getHttpStatus())).body(errorDTO);
     }
 
-    @ExceptionHandler
-    public ResponseEntity<ErrorResponseDto> catchClassEnumNotDefinedException(ClassEnumNotDefinedException e) {
-        ErrorResponseDto errorDTO = new ErrorResponseDto(
-                e.getMessage(),
-                "BAD_REQUEST",
-                400
-        );
-
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorDTO);
-    }
 
     @ExceptionHandler
     public ResponseEntity<ErrorResponseDto> catchUsernameNotFoundException(UsernameNotFoundException e) {

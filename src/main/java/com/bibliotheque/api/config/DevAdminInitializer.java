@@ -18,6 +18,8 @@ public class DevAdminInitializer {
 
     private final UserRepository userRepository;
 
+
+
     @Value("${dev.Password}")
     private String dev_password;
 
